@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Payment Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+              background: linear-gradient(
+    135deg,
+    rgba(221, 204, 255, 0.65),
+    rgba(196, 167, 255, 0.50),
+    rgba(230, 210, 255, 0.45)
+) !important;
+            margin: 30px;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #343a40;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 16px;
+            background: #343a40;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Admin Payment Management</h2>
+
+    <table>
+        <tr>
+            <th>Payment ID</th>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Payment Method</th>
+            <th>Amount</th>
+            <th>Payment Status</th>
+            <th>Transaction ID</th>
+            <th>Paid At</th>
+        </tr>
+
+        {% for payment in payments %}
+        <tr>
+            <td>{{ payment.id }}</td>
+            <td>{{ payment.order.id }}</td>
+            <td>{{ payment.order.customer.user.username }}</td>
+            <td>{{ payment.method }}</td>
+            <td>₹{{ payment.amount }}</td>
+            <td>{{ payment.status }}</td>
+            <td>{{ payment.transaction_id|default:"Not available" }}</td>
+            <td>{{ payment.paid_at|default:"Not paid" }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="8">No payment records found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="{% url 'admin_dashboard' %}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

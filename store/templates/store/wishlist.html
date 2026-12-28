@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Wishlist</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .wishlist-card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .wishlist-card img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        .back {
+            background: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>❤️ My Wishlist</h1>
+
+    {% for item in wishlist_items %}
+    
+
+        <div class="wishlist-card">
+
+            {% if item.product.image %}
+                <img src="{{ item.product.image.url }}"
+                     alt="{{ item.product.name }}">
+            {% endif %}
+
+            <h2>{{ item.product.name }}</h2>
+
+            <p class="price">
+                Price: ₹{{ item.product.price }}
+            </p>
+
+            <p>
+                {{ item.product.description }}
+            </p>
+            <a href="{% url 'remove_from_wishlist' item.id %}"
+   style="background: red;">
+    Remove from Wishlist
+</a>
+
+<a href="{% url 'add_to_cart' item.product.id %}"
+   style="background: #28a745;">
+    Add to Cart
+</a>
+
+        </div>
+
+    {% empty %}
+
+        <p>Your wishlist is empty.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'product_list' %}" class="back">
+        Back to Products
+    </a>
+
+</body>
+</html>

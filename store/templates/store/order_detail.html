@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+              background: linear-gradient(
+    135deg,
+    rgba(221, 204, 255, 0.65),
+    rgba(196, 167, 255, 0.50),
+    rgba(230, 210, 255, 0.45)
+) !important;
+            margin: 30px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 800px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #007bff;
+        }
+
+        .status {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .total {
+            color: green;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .product {
+            background: #f4f6f9;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cancel-button {
+            background: #dc3545;
+            margin-top: 15px;
+        }
+
+        select {
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        a {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        nav {
+            background: #222;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        nav a {
+            color: white;
+            background: transparent;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background: #007bff;
+            border-radius: 5px;
+        }
+
+        nav button {
+            background: red;
+            padding: 10px 15px;
+            margin: 5px;
+        }
+
+        .messages {
+            max-width: 800px;
+            margin: 10px auto;
+            padding: 12px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="{% url 'product_list' %}">Home</a>
+        <a href="{% url 'view_cart' %}">My Cart</a>
+        <a href="{% url 'order_history' %}">My Orders</a>
+
+        {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <h1>Order Details</h1>
+
+    <div class="order-card">
+
+        <h2>Order #{{ order.id }}</h2>
+
+        <p>
+            Status:
+            <span class="status">
+                {{ order.get_status_display }}
+            </span>
+        </p>
+
+        <p>Order Date: {{ order.created_at }}</p>
+
+        <p>
+            Shipping Address:
+            {{ order.shipping_address }}
+        </p>
+
+        <hr>
+
+        <h2>Ordered Products</h2>
+
+        {% for item in order.items.all %}
+            <div class="product">
+                <h3>{{ item.product_name }}</h3>
+                <p>Price: ₹{{ item.unit_price }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Subtotal: ₹{{ item.subtotal }}</p>
+            </div>
+        {% empty %}
+            <p>No products found in this order.</p>
+        {% endfor %}
+
+        <hr>
+
+        <h2 class="total">
+            Total: ₹{{ order.total_amount }}
+        </h2>
+
+        <hr>
+
+        {% if order.status == 'pending' %}
+
+            <h2>Cancel Order</h2>
+
+            <form method="POST"
+                  action="{% url 'cancel_order' order.id %}"
+                  onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="cancel-button">
+                    Cancel Order
+                </button>
+
+            </form>
+
+        {% endif %}
+
+        {% if order.status == 'pending' %}
+            <h2>Select Payment Method</h2>
+
+            <form method="POST" action="{% url 'make_payment' order.id %}">
+                {% csrf_token %}
+
+                <select name="method" required>
+                    <option value="">Choose Payment Method</option>
+                    <option value="cod">Cash on Delivery</option>
+                    <option value="card">Credit/Debit Card</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+
+                <br>
+
+                <button type="submit">
+                    Confirm Payment Method
+                </button>
+            </form>
+        {% endif %}
+
+        {% if order.payment %}
+            <h3>Payment Information</h3>
+            <p>Method: {{ order.payment.get_method_display }}</p>
+            <p>Status: {{ order.payment.get_status_display }}</p>
+            <p>Amount: ₹{{ order.payment.amount }}</p>
+        {% endif %}
+
+        {% if order.delivery %}
+            <a href="{% url 'delivery_detail' order.id %}">
+                Track Delivery
+            </a>
+        {% endif %}
+
+        <br>
+
+        <a href="{% url 'order_history' %}">
+            Back to Order History
+        </a>
+
+    </div>
+
+</body>
+</html>

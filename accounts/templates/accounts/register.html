@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+
+    <title>Customer Registration</title>
+    
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+    135deg,
+    rgba(221, 204, 255, 0.65),
+    rgba(196, 167, 255, 0.50),
+    rgba(230, 210, 255, 0.45)
+) !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .register-box {
+            background: white;
+            padding: 35px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <h1>Create Your Account</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.errors %}
+    <div style="color: red; margin-bottom: 15px;">
+        {{ form.errors }}
+    </div>
+{% endif %}
+
+{{ form.as_p }}
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="/accounts/login/">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

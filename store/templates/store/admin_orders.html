@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+              background: linear-gradient(
+    135deg,
+    rgba(221, 204, 255, 0.65),
+    rgba(196, 167, 255, 0.50),
+    rgba(230, 210, 255, 0.45)
+) !important;
+            margin: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                margin: 10px;
+            }
+
+            .container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Order Management</h1>
+
+   <table border="1" cellpadding="10">
+    <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th>Update Status</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.customer.user.username }}</td>
+        <td>₹{{ order.total_amount }}</td>
+        <td>{{ order.status }}</td>
+        <td>{{ order.created_at }}</td>
+
+        <td>
+            <form method="POST" action="{% url 'update_order_status' order.id %}">
+                {% csrf_token %}
+
+                <select name="status">
+                    <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>Pending</option>
+                    <option value="paid" {% if order.status == 'paid' %}selected{% endif %}>Paid</option>
+                    <option value="shipped" {% if order.status == 'shipped' %}selected{% endif %}>Shipped</option>
+                    <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>Delivered</option>
+                    <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No orders found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+    <a href="{% url 'admin_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

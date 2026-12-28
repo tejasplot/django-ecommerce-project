@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Write Product Review</title>
+</head>
+<body>
+
+    <h1>Review: {{ product.name }}</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit Review</button>
+    </form>
+
+    <a href="{% url 'product_detail' product.id %}">
+        Back to Product
+    </a>
+
+</body>
+</html>

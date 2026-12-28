@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+              background: linear-gradient(
+    135deg,
+    rgba(221, 204, 255, 0.65),
+    rgba(196, 167, 255, 0.50),
+    rgba(230, 210, 255, 0.45)
+) !important;
+            margin: 30px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .cart-image {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            display: block;
+            margin: 10px auto;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .subtotal {
+            color: green;
+            font-weight: bold;
+        }
+
+        .total {
+            color: green;
+            text-align: right;
+        }
+
+        button {
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .update-btn {
+            background: #007bff;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+        }
+
+        .checkout-btn {
+            background: #28a745;
+            padding: 12px 20px;
+        }
+
+        input, textarea {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        a {
+            color: #007bff;
+        }
+
+        nav {
+            background: #222;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        nav a {
+            color: white;
+            background: transparent;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background: #007bff;
+            border-radius: 5px;
+        }
+
+        nav button {
+            background: red;
+            padding: 10px 15px;
+            margin: 5px;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Navigation -->
+    <nav>
+        <a href="{% url 'product_list' %}">Home</a>
+        <a href="{% url 'view_cart' %}">My Cart</a>
+        <a href="{% url 'order_history' %}">My Orders</a>
+
+        {% if user.is_authenticated %}
+            <form method="POST"
+                  action="{% url 'logout' %}"
+                  style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+
+    <h1>My Shopping Cart</h1>
+
+    <!-- Cart Items -->
+    {% for item in cart.items.all %}
+
+        <div class="cart-item">
+
+            <!-- Product Image -->
+            {% if item.product.image %}
+                <img
+                    src="{{ item.product.image.url }}"
+                    alt="{{ item.product.name }}"
+                    class="cart-image"
+                >
+            {% else %}
+                <p>Product image not available.</p>
+            {% endif %}
+
+            <h2>{{ item.product.name }}</h2>
+
+            <p>Price: ₹{{ item.product.price }}</p>
+
+            <p>Quantity: {{ item.quantity }}</p>
+
+            <p class="subtotal">
+                Subtotal: ₹{{ item.subtotal }}
+            </p>
+
+            <!-- Update Quantity -->
+            <form method="POST"
+                  action="{% url 'update_cart' item.id %}">
+                {% csrf_token %}
+
+                <input
+                    type="number"
+                    name="quantity"
+                    value="{{ item.quantity }}"
+                    min="1"
+                    required
+                >
+
+                <button type="submit" class="update-btn">
+                    Update
+                </button>
+            </form>
+
+            <!-- Remove Product -->
+            <form method="POST"
+                  action="{% url 'remove_from_cart' item.id %}">
+                {% csrf_token %}
+
+                <button type="submit" class="remove-btn">
+                    Remove
+                </button>
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p>Your cart is empty.</p>
+
+    {% endfor %}
+
+    <!-- Total -->
+    <h2 class="total">
+        Total: ₹{{ total }}
+    </h2>
+
+    <!-- Checkout -->
+    {% if cart.items.exists %}
+
+        <h2>Shipping Address</h2>
+
+        <form method="POST" action="{% url 'place_order' %}">
+            {% csrf_token %}
+
+            <textarea
+                name="shipping_address"
+                rows="4"
+                cols="40"
+                placeholder="Enter your shipping address"
+                required
+            ></textarea>
+
+            <br><br>
+
+            <button type="submit" class="checkout-btn">
+                Place Order
+            </button>
+        </form>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'product_list' %}">
+        Continue Shopping
+    </a>
+
+</body>
+</html>

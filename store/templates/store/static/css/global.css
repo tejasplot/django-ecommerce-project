@@ -1,0 +1,13 @@
+/* Dark Purple Gradient Background */
+
+body {
+background: linear-gradient(
+135deg,
+#1e1038 0%,
+#32145c 50%,
+#512080 100%
+) !important;
+
+background-attachment: fixed !important;
+min-height: 100vh;
+}
