@@ -13,12 +13,12 @@
 
         body {
             font-family: Arial, sans-serif;
-              background: linear-gradient(
-    135deg,
-    rgba(221, 204, 255, 0.65),
-    rgba(196, 167, 255, 0.50),
-    rgba(230, 210, 255, 0.45)
-) !important;
+            background: linear-gradient(
+                135deg,
+                rgba(221, 204, 255, 0.65),
+                rgba(196, 167, 255, 0.50),
+                rgba(230, 210, 255, 0.45)
+            ) !important;
             margin: 0;
             color: #333;
         }
@@ -73,6 +73,7 @@
             margin: 10px 0;
         }
 
+        /* Search Form */
         .search-form {
             display: flex;
             justify-content: center;
@@ -105,12 +106,16 @@
             padding: 12px 25px;
             border-radius: 6px;
             cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            white-space: nowrap;
         }
 
         .search-form button:hover {
             background: #0056b3;
         }
 
+        /* Product Grid */
         .product-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -214,6 +219,7 @@
             color: #777;
         }
 
+        /* Pagination */
         .pagination {
             display: flex;
             justify-content: center;
@@ -250,12 +256,14 @@
             border-radius: 6px;
         }
 
+        /* Tablet */
         @media (max-width: 900px) {
             .product-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
+        /* Mobile */
         @media (max-width: 600px) {
             .container {
                 padding: 12px;
@@ -267,12 +275,19 @@
 
             .search-form {
                 flex-direction: column;
+                padding: 15px;
             }
 
             .search-form input,
             .search-form select,
             .search-form button {
                 width: 100%;
+                min-width: 0;
+            }
+
+            .search-form button {
+                padding: 14px;
+                font-size: 17px;
             }
 
             nav {
@@ -287,6 +302,7 @@
 </head>
 
 <body>
+
     <!-- Navigation -->
     <nav>
         <a href="{% url 'product_list' %}">Home</a>
@@ -366,7 +382,8 @@
                 </option>
             </select>
 
-            <button type="submit">Apply Filters</button>
+            <button type="submit">🔍 Search</button>
+
         </form>
 
         <!-- Product Grid -->
