@@ -64,3 +64,17 @@ MySQL
 Note
 
 Payment options are currently selections/records, not live payment gateway integrations. Email notifications currently use Django's console backend.
+
+## Project Screenshots
+
+### Products Page
+![Products Page](screenshots/products.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### My Orders
+![My Orders](screenshots/orders.png)
