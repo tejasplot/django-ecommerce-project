@@ -12,7 +12,7 @@ Technologies Used
 - HTML
 - CSS
 - JavaScript
-- Bootstrap (if used)
+- 
 
 Main Features
 
@@ -27,9 +27,23 @@ Main Features
 - Console-based email notifications
 
 Database
+
 MySQL
 
-5. How to Run the Project
+Environment Configuration
+
+Create a ".env" file in the project root directory.
+
+Add the following variables:
+
+SECRET_KEY=your_django_secret_key
+DB_PASSWORD=your_mysql_password
+
+Replace the placeholder values with your own credentials.
+
+Important: Never upload the ".env" file to GitHub.
+
+How to Run the Project
 
 1. Install Python.
 
@@ -39,25 +53,25 @@ MySQL
 
 4. Create a virtual environment:
    
-   "python -m venv venv"
+   python -m venv venv
 
 5. Activate the virtual environment:
    
-   "venv\Scripts\activate"
+   venv\Scripts\activate
 
 6. Install required packages:
    
-   "pip install -r requirements.txt"
+   pip install -r requirements.txt
 
-7. Configure the MySQL database in Django settings.
+7. Configure the MySQL database credentials in the ".env" file.
 
 8. Run database migrations:
    
-   "python manage.py migrate"
+   python manage.py migrate
 
 9. Start the development server:
    
-   "python manage.py runserver"
+   python manage.py runserver
 
 10. Open "http://127.0.0.1:8000/" in your browser.
 
@@ -65,16 +79,24 @@ Note
 
 Payment options are currently selections/records, not live payment gateway integrations. Email notifications currently use Django's console backend.
 
-## Project Screenshots
+Project Screenshots
 
-### Products Page
-![Products Page](screenshots/products.png)
+Products Page
 
-### Shopping Cart
-![Shopping Cart](screenshots/cart.png)
+"Products Page" (screenshots/products.png)
 
-### Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+Shopping Cart
 
-### My Orders
-![My Orders](screenshots/orders.png)
+"Shopping Cart" (screenshots/cart.png)
+
+Admin Dashboard
+
+"Admin Dashboard" (screenshots/admin-dashboard.png)
+
+My Orders
+
+"My Orders" (screenshots/orders.png)
+
+Product Details
+
+"Product Details" (screenshots/product-detail.png)
