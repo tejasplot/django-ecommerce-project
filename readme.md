@@ -2,29 +2,44 @@ Django E-Commerce Website
 
 Project Overview
 
-A full-stack e-commerce website developed using Python and Django. Customers can browse products, manage their cart, place orders, make payment selections, and track deliveries.
+A full-stack e-commerce web application developed using Python and Django. It allows customers to browse products, manage shopping carts and wishlists, place orders, submit product reviews, and track deliveries.
+
+The project includes customer and administrator functionality with MySQL database integration.
 
 Technologies Used
 
 - Python
 - Django
 - MySQL
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
-- 
+- Git and GitHub
 
 Main Features
 
-- Customer registration and login
-- Product search, filtering, and sorting
-- Shopping cart and wishlist
+Customer Features
+
+- Customer registration, login, and logout
+- Product browsing and product details
+- Product search, category filtering, and sorting
+- Shopping cart management
+- Wishlist management
 - Order placement and cancellation
+- Order history and order details
 - Product reviews and ratings
-- Customer dashboard
-- Admin dashboard and sales reports
-- Order, payment, and delivery management
-- Console-based email notifications
+- Customer profile management
+- Delivery status tracking
+
+Admin Features
+
+- Admin dashboard
+- Product and category management
+- Customer and order management
+- Payment and delivery management
+- Sales and revenue reports
+- Low-stock product monitoring
+- Best-selling product information
 
 Database
 
@@ -39,15 +54,17 @@ Add the following variables:
 SECRET_KEY=your_django_secret_key
 DB_PASSWORD=your_mysql_password
 
-Replace the placeholder values with your own credentials.
+Replace the placeholder values with your actual credentials.
 
-Important: Never upload the ".env" file to GitHub.
+Security: Never upload your ".env" file or secret credentials to GitHub.
 
 How to Run the Project
 
-1. Install Python.
+1. Install Python and MySQL.
 
-2. Clone or download the project.
+2. Clone the repository:
+   
+   git clone https://github.com/tejasplot/django-ecommerce-project.git
 
 3. Open the project folder in VS Code.
 
@@ -59,13 +76,13 @@ How to Run the Project
    
    venv\Scripts\activate
 
-6. Install required packages:
+6. Install dependencies:
    
    pip install -r requirements.txt
 
-7. Configure the MySQL database credentials in the ".env" file.
+7. Create the MySQL database and configure your ".env" file.
 
-8. Run database migrations:
+8. Run migrations:
    
    python manage.py migrate
 
@@ -73,11 +90,14 @@ How to Run the Project
    
    python manage.py runserver
 
-10. Open "http://127.0.0.1:8000/" in your browser.
+10. Open the application:
+    
+    "http://127.0.0.1:8000/"
 
-Note
+Project Limitations
 
-Payment options are currently selections/records, not live payment gateway integrations. Email notifications currently use Django's console backend.
+- Payment methods are currently recorded as selections; live payment gateway integration is not implemented.
+- Email notifications use Django's console email backend for development.
 
 Project Screenshots
 
@@ -100,3 +120,6 @@ My Orders
 Product Details
 
 "Product Details" (screenshots/product-detail.png)
+
+Author
+Developed as a full-stack Django e-commerce project for learning and portfolio purposes.
