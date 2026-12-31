@@ -2,7 +2,43 @@ from decimal import Decimal
 
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.core.exceptions import ValidationError
 from django.utils.text import slugify
+
+from PIL import Image, UnidentifiedImageError
+
+
+def validate_product_image(image):
+    # Maximum file size: 5 MB
+    if image.size > 5 * 1024 * 1024:
+        raise ValidationError(
+            "Image size must not exceed 5 MB."
+        )
+
+    try:
+        image.seek(0)
+
+        with Image.open(image) as img:
+
+            # Allow only JPEG, PNG and WebP
+            if img.format not in ('JPEG', 'PNG', 'WEBP'):
+                raise ValidationError(
+                    "Only JPEG, PNG, and WebP images are allowed."
+                )
+
+            # Maximum dimensions: 4000 × 4000
+            if img.width > 4000 or img.height > 4000:
+                raise ValidationError(
+                    "Image dimensions must not exceed 4000 × 4000 pixels."
+                )
+
+            img.verify()
+
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+        raise ValidationError("Invalid or unsafe image file.")
+
+    finally:
+        image.seek(0)
 
 
 class Category(models.Model):
@@ -45,11 +81,12 @@ class Product(models.Model):
         validators=[MinValueValidator(Decimal('0.01'))]
     )
     stock = models.PositiveIntegerField(default=0)
-    image = models.ImageField(upload_to='products/', blank=True, null=True)
+    image = models.ImageField(upload_to='products/', blank=True, null=True, validators=[validate_product_image]
+    )
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
+   
     class Meta:
         ordering = ['-created_at']
 

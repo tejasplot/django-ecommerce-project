@@ -10,7 +10,9 @@ from .models import Wishlist
 from django.db.models.functions import TruncMonth
 from django.core.mail import send_mail
 from django.conf import settings
-from django.shortcuts import render
+from django.db.models import F
+from django.views.decorators.http import require_POST
+
 from .models import (
     Category,
     Cart,
@@ -360,15 +362,17 @@ def order_detail(request, order_id):
     )
 
 @login_required
+@require_POST
 def cancel_order(request, order_id):
-    if request.method == 'POST':
+    with transaction.atomic():
+
         customer = get_object_or_404(
             Customer,
             user=request.user
         )
 
         order = get_object_or_404(
-            Order,
+            Order.objects.select_for_update(),
             id=order_id,
             customer=customer
         )
@@ -378,12 +382,14 @@ def cancel_order(request, order_id):
             order_items = OrderItem.objects.filter(order=order)
 
             for item in order_items:
-                product = item.product
-                product.stock += item.quantity
-                product.save()
+                Product.objects.filter(
+                    id=item.product_id
+                ).update(
+                    stock=F('stock') + item.quantity
+                )
 
             order.status = 'cancelled'
-            order.save()
+            order.save(update_fields=['status'])
 
             messages.success(
                 request,
@@ -396,10 +402,7 @@ def cancel_order(request, order_id):
                 'Only pending orders can be cancelled.'
             )
 
-        return redirect('order_detail', order_id=order.id)
-
-    return redirect('order_history')
-
+    return redirect('order_detail', order_id=order.id)
 
 @login_required
 def make_payment(request, order_id):
@@ -511,7 +514,7 @@ def add_product_review(request, product_id):
         order__customer=customer,
         product=product
     ).exclude(
-        order__status='cancelled'
+        order__status='delivered'
     ).exists()
 
     if not has_purchased:
